@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enes Deva | Network & Kazanç Paneli</title>
+    <!-- FontAwesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gold: #fbbf24;
+            --gold-dark: #b45309;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Üst Başlık Alanı */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--gold);
+        }
+
+        .profile-info h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* İstatistik Kartları Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .icon-pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .icon-shipped { background: rgba(59, 130, 246, 0.15); color: var(--primary); }
+        .icon-money { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .icon-gold { background: rgba(251, 191, 36, 0.15); color: var(--gold); }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-gold {
+            background: linear-gradient(135deg, #1e293b 0%, #2d2412 100%);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .card-gold .card-value {
+            color: var(--gold);
+        }
+
+        .card-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Alt Bölüm: İlerleme Çubukları ve Özet */
+        .details-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .panel-box h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .fill-shipped { background: var(--primary); width: 0%; }
+        .fill-gold { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); width: 0%; }
+
+        .summary-list {
+            list-style: none;
+        }
+
+        .summary-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        .summary-list li:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .details-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Üst Başlık -->
+        <header>
+            <div class="profile-info">
+                <h1>ENES DEVA</h1>
+                <p><i class="fa-solid fa-network-wired"></i> Network Liderlik & Finansal İlerleyiş Paneli</p>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span> Sistem Aktif & Güncel
+            </div>
+        </header>
+
+        <!-- 4 Ana İstatistik Kartı -->
+        <div class="stats-grid">
+            <!-- Bekleyen Kargo -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Bekleyen Kargo</span>
+                    <div class="card-icon icon-pending">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                </div>
+                <div class="card-value" id="pending-count">0</div>
+                <div class="card-sub">Hazırlık ve onay aşamasında</div>
+            </div>
+
+            <!-- Yola Çıkan Sipariş -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Yola Çıkan Sipariş</span>
+                    <div class="card-icon icon-shipped">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                </div>
+                <div class="card-value" id="shipped-count">0</div>
+                <div class="card-sub">Müşterilere teslimat sürecinde</div>
+            </div>
+
+            <!-- Toplam Kazanç -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Toplam Kazanç</span>
+                    <div class="card-icon icon-money">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <div class="card-value" id="total-earnings">0 ₺</div>
+                <div class="card-sub">Network ciro ve prim geliri</div>
+            </div>
+
+            <!-- Altına Çevrilen (%10) -->
+            <div class="card card-gold">
+                <div class="card-header">
+                    <span class="card-title" style="color: #fde68a;">Altına Çevrilen (%10)</span>
+                    <div class="card-icon icon-gold">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                </div>
+                <div class="card-value" id="gold-amount">0 ₺</div>
+                <div class="card-sub" style="color: #fcd34d;">Güvenli liman birikim fonu</div>
+            </div>
+        </div>
+
+        <!-- Alt Detay ve Grafik Bölümü -->
+        <div class="details-section">
+            <!-- İlerleme Oranları -->
+            <div class="panel-box">
+                <h2><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Operasyon & Yatırım Oranları</h2>
+                
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Kargo Sevkiyat Oranı (38 / 83 Toplam İşlem)</span>
+                        <strong id="shipping-percent">%0</strong>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill fill-shipped" id="shipping-bar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Kazançtan Altına Aktarım Hedefi</span>
+                        <strong>%10</strong>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill fill-gold" id="gold-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finansal Özet Tablosu -->
+            <div class="panel-box">
+                <h2><i class="fa-solid fa-file-invoice-dollar" style="color: var(--success);"></i> Finansal & Lojistik Özet</h2>
+                <ul class="summary-list">
+                    <li>
+                        <span>Toplam Aktif Sipariş Hacmi:</span>
+                        <strong>83 Adet (45 Bekleyen + 38 Yolda)</strong>
+                    </li>
+                    <li>
+                        <span>Brüt Toplam Kazanç:</span>
+                        <strong style="color: var(--success);">1.687.000,00 ₺</strong>
+                    </li>
+                    <li>
+                        <span>Altın Yatırımına Ayrılan (%10):</span>
+                        <strong style="color: var(--gold);">168.700,00 ₺</strong>
+                    </li>
+                    <li>
+                        <span>Net Kullanılabilir Nakit Bakiye:</span>
+                        <strong>1.518.300,00 ₺</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Veriler
+        const DATA = {
+            pendingCargo: 45,
+            shippedOrders: 38,
+            totalEarnings: 1687000, // 1 Milyon 687 Bin TL
+            goldPercentage: 0.10    // %10
+        };
+
+        // Sayı animasyonu fonksiyonu
+        function animateValue(obj, start, end, duration, isCurrency = false) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentVal = Math.floor(progress * (end - start) + start);
+                
+                if (isCurrency) {
+                    obj.innerHTML = currentVal.toLocaleString('tr-TR') + ' ₺';
+                } else {
+                    obj.innerHTML = currentVal;
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    if (isCurrency) {
+                        obj.innerHTML = end.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+                    }
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Sayfa yüklendiğinde verileri ve animasyonları başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            const goldValue = DATA.totalEarnings * DATA.goldPercentage;
+            const totalOrders = DATA.pendingCargo + DATA.shippedOrders;
+            const shippedRatio = Math.round((DATA.shippedOrders / totalOrders) * 100);
+
+            // Kart sayaçlarını çalıştır
+            animateValue(document.getElementById('pending-count'), 0, DATA.pendingCargo, 1200);
+            animateValue(document.getElementById('shipped-count'), 0, DATA.shippedOrders, 1200);
+            animateValue(document.getElementById('total-earnings'), 0, DATA.totalEarnings, 1500, true);
+            animateValue(document.getElementById('gold-amount'), 0, goldValue, 1500, true);
+
+            // İlerleme çubuklarını doldur
+            setTimeout(() => {
+                document.getElementById('shipping-bar').style.width = shippedRatio + '%';
+                document.getElementById('shipping-percent').innerText = '%' + shippedRatio;
+                document.getElementById('gold-bar').style.width = '10%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
